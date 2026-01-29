@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My BUBU ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 20px;
+    animation: float 5s infinite linear;
+    top: 100vh;
+}
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,0.9);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:100;
+  transition: 0.5s;
+}
+
+.start-btn{
+  background:#ff4d6d;
+  color:white;
+  padding:18px 40px;
+  border-radius:40px;
+  font-size:22px;
+  border:none;
+  cursor:pointer;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.box{
+  background: white;
+  padding: 40px 30px;
+  border-radius: 25px;
+  width: 85%;
+  max-width: 350px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+h2{
+  color:#ff4d6d;
+  min-height:100px;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+button {
+  background:#ff4d6d;
+  color:white;
+  border:none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#noBtn {
+    background: #888;
+    position: relative;
+    z-index: 999;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay">
+  <button class="start-btn" onclick="startExperience()">Open for BUBU ❤️</button>
+</div>
+
+<div class="box" id="mainBox">
+  <h2 id="text">Hi BUBU 👋</h2>
+  <div class="btn-group" id="btnArea">
+    <button id="nextBtn" onclick="nextText()">Next 💌</button>
+  </div>
+</div>
+
+<audio id="music">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+<script>
+let messages = [
+  "BUBU, mujhe tumse kuch kehna hai 💭",
+  "Tumhari smile meri duniya hai 😍",
+  "Tumhari yaad har pal saath rehti hai ❤️",
+  "Will you be my Valentine? 💍"
+];
+
+let i = 0;
+let music = document.getElementById("music");
+
+function startExperience(){
+  document.getElementById("overlay").style.display = "none";
+  music.currentTime = 24; 
+  music.volume = 0.5;
+  music.play();
+  music.addEventListener('timeupdate', function() {
+    if (music.currentTime >= 72) music.currentTime = 24;
+  });
+  createHearts();
+}
+
+function nextText(){
+  i++;
+  if(i < messages.length){
+    document.getElementById("text").innerText = messages[i];
+    
+    if(i === messages.length - 1) {
+        setupValentineChoice();
+    }
+  }
+}
+
+function setupValentineChoice() {
+    const btnArea = document.getElementById('btnArea');
+    btnArea.innerHTML = `
+        <button id="yesBtn" onclick="celebrate()">Yes! ❤️</button>
+        <button id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">No 😢</button>
+    `;
+}
+
+function moveNoButton() {
+    const noBtn = document.getElementById('noBtn');
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+}
+
+function celebrate() {
+    document.getElementById('mainBox').innerHTML = `
+        <h1>Yayyyy! I Love You! ❤️🎉</h1>
+        <p>I am the luckiest person! 🥂✨</p>
+        <div style="font-size: 40px;">💖💍🌸</div>
+    `;
+    triggerConfetti();
+}
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 5000);
+    }, 400);
+}
+
+function triggerConfetti() {
+    confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+}
+</script>
+
+</body>
+</html>
